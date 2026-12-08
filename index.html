@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>داشبورد المحاسب | Accountant Dashboard</title>
 <meta name="description" content="ارفع ميزان المراجعة أو قيود اليومية (Excel/CSV) واحصل على داشبورد مالية تفاعلية فورًا: مؤشرات، نسب مالية، ورسوم بيانية. Upload a trial balance or journal and get an instant interactive dashboard.">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HSYDCMXJRL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());if(location.hostname==='itqan-ifrs.com'||location.hostname==='www.itqan-ifrs.com'){gtag('config','G-HSYDCMXJRL');}</script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -29,8 +29,8 @@
       <small class="muted">.xlsx / .xls / .csv</small>
       <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
     </div>
+    <div class="tplrow" id="tplRow"></div>
     <div class="rowbtns">
-      <button class="btn gold" id="demoBtn" data-t="demo_btn">جرّب ببيانات تجريبية</button>
       <button class="btn ghost" id="sampleXlsx" data-t="sample_xlsx">حمّل نموذج Excel</button>
       <button class="btn ghost" id="sampleCsv" data-t="sample_csv">حمّل نموذج CSV</button>
     </div>
@@ -45,6 +45,7 @@
 
   <section id="dash" style="display:none">
     <div class="kpis" id="kpis"></div>
+    <div id="alerts"></div>
     <div class="card">
       <h2 data-t="ratios_title">النسب المالية</h2>
       <div class="ratios" id="ratios"></div>
@@ -59,6 +60,29 @@
       <h3 data-t="table_title">تفاصيل الحسابات</h3>
       <div style="overflow-x:auto"><table id="tbl"></table></div>
     </div>
+    <div class="card" id="checksCard">
+      <h3 data-t="checks_title">فحص أخطاء الميزان</h3>
+      <div id="checks"></div>
+    </div>
+    <div class="card" id="reportsCard">
+      <h3 data-t="reports_title">القوائم المالية</h3>
+      <div class="rowbtns"><button class="btn gold" id="pdfBtn" data-t="pdf_btn">🖨 حفظ التقرير PDF</button></div>
+      <div id="reportArea"></div>
+      <p class="muted" data-t="bs_note" style="margin-bottom:0">القوائم تُولّد تلقائيًا من التصنيف — راجع تصنيف الحسابات في الجدول.</p>
+    </div>
+    <div class="card" id="cmpCard">
+      <h3 data-t="cmp_title">مقارنة بين فترتين</h3>
+      <p class="muted" data-t="cmp_hint">ارفع ملف فترة أخرى (شهر أو سنة سابقة) لعرض الفروقات ونسب التغير.</p>
+      <div class="rowbtns"><button class="btn ghost" id="cmpBtn">📂 <span data-t="cmp_btn">ارفع ملف الفترة الأخرى</span></button><input type="file" id="cmpFile" accept=".xlsx,.xls,.csv" hidden></div>
+      <div id="cmpArea" style="overflow-x:auto"></div>
+    </div>
+    <div class="card" id="agingCard">
+      <h3 data-t="aging_title">تحليل أعمار الذمم</h3>
+      <p class="muted" data-t="aging_hint">ملف فيه: اسم العميل أو المورد، المبلغ، وتاريخ الاستحقاق أو عدد أيام التأخير.</p>
+      <div class="rowbtns"><button class="btn ghost" id="agingBtn">📂 <span data-t="aging_btn">ارفع كشف الذمم</span></button><input type="file" id="agingFile" accept=".xlsx,.xls,.csv" hidden></div>
+      <div class="rowbtns" style="margin:0 0 10px"><button class="btn ghost sm" id="agingDemo" data-t="aging_demo">جرّب نموذج ذمم</button></div>
+      <div id="agingArea"></div>
+    </div>
     <div class="rowbtns" style="margin-top:14px">
       <button class="btn ghost" id="resetBtn" data-t="reset_btn">↩ ارفع ملفًا آخر</button>
     </div>
@@ -66,6 +90,6 @@
 
   <footer class="muted" data-t="footer">يعمل بالكامل داخل متصفحك — بياناتك لا تغادر جهازك.</footer>
 </main>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

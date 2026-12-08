@@ -35,6 +35,39 @@ t_revenue:'Revenue',t_expense:'Expense',t_asset:'Asset',t_cash:'Cash',t_liab:'Li
 err_read:'Could not read the file — make sure it is a valid Excel or CSV.',err_cols:'No account or debit/credit columns found — map the columns manually.',
 rev:'Revenue',exp:'Expenses',net:'Net profit',other:'Other',month:'Month'}};
 
+Object.assign(STR.ar,{tpl_try:'جرّب بيانات تجريبية حسب النشاط:',
+tpl_trading:'🏪 تجاري',tpl_services:'💼 خدمي',tpl_contracting:'🏗️ مقاولات',tpl_industrial:'🏭 صناعي',tpl_restaurant:'🍽️ مطاعم',tpl_clinic:'🩺 عيادات',
+alerts_title:'🔔 تنبيهات ذكية',alerts_none:'✅ لا توجد مؤشرات خطر — الوضع المالي يبدو سليمًا.',
+al_debt:'نسبة المديونية مرتفعة ({v}%) — الالتزامات تتجاوز حد الأمان (65%).',al_liquidity:'نسبة التداول أقل من 1 ({v}) — الأصول المتداولة لا تغطي الالتزامات.',al_cash:'النقدية منخفضة — لا تكفي شهرًا واحدًا من المصروفات.',al_loss:'صافي خسارة للفترة ({v}) — المصروفات تتجاوز الإيرادات.',al_recv:'المدينون مرتفعون ({v}% من الإيرادات) — راجع سياسة التحصيل.',
+checks_title:'فحص أخطاء الميزان',chk_ok:'سليم',chk_warn:'تنبيه',
+chk_balanced:'✅ الميزان متوازن: إجمالي المدين = إجمالي الدائن ({v})',chk_unbalanced:'❌ الميزان غير متوازن: مدين {d} ≠ دائن {c} — الفرق {v}',
+chk_unclass:'⚠️ {n} حساب غير مصنّف: {v} — صنّفها لتحصل على قوائم ونسب دقيقة.',chk_unclass_ok:'✅ كل الحسابات مصنّفة',
+chk_neg:'⚠️ {n} حساب برصيد عكسي (اتجاه غير معتاد لطبيعته): {v}',chk_neg_ok:'✅ لا توجد أرصدة عكسية',
+chk_zero:'ℹ️ {n} حساب برصيد صفر: {v}',chk_zero_ok:'✅ لا توجد حسابات صفرية',
+chk_big:'⚠️ تركّز مرتفع: حساب «{v}» يمثل أكثر من 60% من {side}',chk_big_ok:'✅ لا يوجد تركّز مرتفع في حساب واحد',
+reports_title:'القوائم المالية',is_title:'قائمة الدخل',bs_title:'الميزانية العمومية',pdf_btn:'🖨 حفظ التقرير PDF',total:'الإجمالي',net_is:'صافي الربح / (الخسارة)',
+assets:'الأصول',assets_cur:'الأصول المتداولة',assets_fix:'الأصول الثابتة',liabs:'الالتزامات',eq:'حقوق الملكية',net_period:'أرباح الفترة',total_assets:'إجمالي الأصول',total_le:'إجمالي الالتزامات وحقوق الملكية',bs_gap:'فرق الترحيل (حسابات غير مصنفة أو أرصدة افتتاحية)',
+cmp_title:'مقارنة بين فترتين',cmp_hint:'ارفع ملف فترة أخرى (شهر أو سنة سابقة) لعرض الفروقات ونسب التغير.',cmp_btn:'ارفع ملف الفترة الأخرى',
+cmp_item:'البند',cmp_cur:'الفترة الحالية',cmp_prev:'الفترة الأخرى',cmp_diff:'الفرق',cmp_pct:'التغير %',
+aging_title:'تحليل أعمار الذمم',aging_hint:'ملف فيه: اسم العميل أو المورد، المبلغ، وتاريخ الاستحقاق أو عدد أيام التأخير.',aging_btn:'ارفع كشف الذمم',aging_demo:'جرّب نموذج ذمم',
+b0:'0–30 يوم',b1:'31–60 يوم',b2:'61–90 يوم',b3:'أكثر من 90 يوم',aging_total:'إجمالي الذمم',aging_empty:'لم نتمكن من قراءة الذمم — تأكد من الأعمدة (اسم/مبلغ/تاريخ أو أيام).',col_party:'الطرف',col_amount:'المبلغ',col_due:'الاستحقاق',col_days:'الأيام'});
+Object.assign(STR.en,{tpl_try:'Try demo data by activity:',
+tpl_trading:'🏪 Trading',tpl_services:'💼 Services',tpl_contracting:'🏗️ Contracting',tpl_industrial:'🏭 Industrial',tpl_restaurant:'🍽️ Restaurant',tpl_clinic:'🩺 Clinic',
+alerts_title:'🔔 Smart alerts',alerts_none:'✅ No risk indicators — the position looks healthy.',
+al_debt:'Debt ratio is high ({v}%) — liabilities exceed the 65% safety line.',al_liquidity:'Current ratio below 1 ({v}) — current assets do not cover liabilities.',al_cash:'Cash is low — less than one month of expenses.',al_loss:'Net loss for the period ({v}) — expenses exceed revenue.',al_recv:'Receivables are high ({v}% of revenue) — review collection.',
+checks_title:'Trial balance checks',chk_ok:'OK',chk_warn:'Warning',
+chk_balanced:'✅ Balanced: total debit = total credit ({v})',chk_unbalanced:'❌ Out of balance: debit {d} ≠ credit {c} — difference {v}',
+chk_unclass:'⚠️ {n} unclassified accounts: {v} — classify them for accurate statements.',chk_unclass_ok:'✅ All accounts classified',
+chk_neg:'⚠️ {n} accounts with reverse-side balances: {v}',chk_neg_ok:'✅ No reverse balances',
+chk_zero:'ℹ️ {n} zero-balance accounts: {v}',chk_zero_ok:'✅ No zero balances',
+chk_big:'⚠️ High concentration: "{v}" is over 60% of {side}',chk_big_ok:'✅ No single-account concentration',
+reports_title:'Financial statements',is_title:'Income statement',bs_title:'Balance sheet',pdf_btn:'🖨 Save report PDF',total:'Total',net_is:'Net profit / (loss)',
+assets:'Assets',assets_cur:'Current assets',assets_fix:'Fixed assets',liabs:'Liabilities',eq:'Equity',net_period:'Period earnings',total_assets:'Total assets',total_le:'Total liabilities and equity',bs_gap:'Balancing figure (unclassified or opening balances)',
+cmp_title:'Period comparison',cmp_hint:'Upload another period file (previous month or year) to see differences and % change.',cmp_btn:'Upload the other period file',
+cmp_item:'Item',cmp_cur:'Current period',cmp_prev:'Other period',cmp_diff:'Difference',cmp_pct:'Change %',
+aging_title:'Receivables aging',aging_hint:'A file with: customer or supplier name, amount, and due date or days overdue.',aging_btn:'Upload aging file',aging_demo:'Try sample aging',
+b0:'0–30 days',b1:'31–60 days',b2:'61–90 days',b3:'Over 90 days',aging_total:'Total receivables',aging_empty:'Could not read the aging file — check columns (name/amount/date or days).',col_party:'Party',col_amount:'Amount',col_due:'Due',col_days:'Days'});
+
 /* ================= pure logic (testable) ================= */
 const AR_D={'٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9,'٫':'.'};
 function toNum(v){
@@ -176,44 +209,156 @@ function monthly(parsed){
 
 function fmt(n,dig){if(n==null)return'—';return n.toLocaleString('en-US',{maximumFractionDigits:dig==null?2:dig});}
 
-/* demo data: journal with dates over 6 months */
-function demoData(){
-  const acc=[
-    ['1010','النقدية بالصندوق','asset'],['1020','البنك - الحساب الجاري','asset'],
-    ['1100','العملاء (مدينون)','asset'],['1200','المخزون','asset'],
-    ['1500','معدات وأجهزة','fixed'],['2000','الموردون (دائنون)','liab'],
-    ['2100','قرض بنكي قصير الأجل','liab'],['3000','رأس المال','equity'],
-    ['4000','إيرادات المبيعات','rev'],['4010','إيرادات خدمات','rev'],
-    ['5000','تكلفة البضاعة المباعة','exp'],['5010','رواتب وأجور','exp'],
-    ['5020','إيجار المقر','exp'],['5030','كهرباء ومياه','exp'],
-    ['5040','مصاريف تسويق وإعلان','exp'],['5050','مصاريف نقل ومواصلات','exp']];
+/* demo data: journal with dates over 6 months, per activity template */
+const TPLS={
+trading:{key:'tpl_trading',accounts:[
+  ['1010','النقدية بالصندوق','asset'],['1020','البنك - الحساب الجاري','asset'],
+  ['1100','العملاء (مدينون)','asset'],['1200','المخزون','asset'],
+  ['1500','معدات وأجهزة','fixed'],['2000','الموردون (دائنون)','liab'],
+  ['2100','قرض بنكي قصير الأجل','liab'],['3000','رأس المال','equity'],
+  ['4000','إيرادات المبيعات','rev'],['4010','إيرادات خدمات','rev'],
+  ['5000','تكلفة البضاعة المباعة','exp'],['5010','رواتب وأجور','exp'],
+  ['5020','إيجار المقر','exp'],['5030','كهرباء ومياه','exp'],
+  ['5040','مصاريف تسويق وإعلان','exp'],['5050','مصاريف نقل ومواصلات','exp']]},
+services:{key:'tpl_services',accounts:[
+  ['1010','النقدية بالصندوق','asset'],['1020','البنك - الحساب الجاري','asset'],
+  ['1100','العملاء (مدينون)','asset'],['1500','أجهزة كمبيوتر ومعدات','fixed'],
+  ['2000','الموردون (دائنون)','liab'],['3000','رأس المال','equity'],
+  ['4000','إيرادات خدمات واستشارات','rev'],['4010','إيرادات عقود صيانة','rev'],
+  ['5010','رواتب وأجور','exp'],['5020','إيجار المكتب','exp'],
+  ['5030','اشتراكات برامج وأدوات','exp'],['5040','مصاريف تسويق','exp'],['5050','مصاريف سفر وانتقالات','exp']]},
+contracting:{key:'tpl_contracting',accounts:[
+  ['1010','النقدية بالصندوق','asset'],['1020','البنك - الحساب الجاري','asset'],
+  ['1100','العملاء - مستخلصات','asset'],['1200','مواد خام بالموقع','asset'],
+  ['1500','معدات وآليات','fixed'],['2000','المقاولون والموردون','liab'],
+  ['2200','دفعات مقدمة من العملاء','liab'],['3000','رأس المال','equity'],
+  ['4000','إيرادات مشاريع (مستخلصات)','rev'],
+  ['5000','تكلفة مواد المشاريع','exp'],['5010','أجور عمالة المشاريع','exp'],
+  ['5020','إيجار معدات','exp'],['5030','مصاريف نقل ومحروقات','exp'],['5040','مصاريف إدارية','exp']]},
+industrial:{key:'tpl_industrial',accounts:[
+  ['1010','النقدية بالصندوق','asset'],['1020','البنك - الحساب الجاري','asset'],
+  ['1100','العملاء (مدينون)','asset'],['1200','مخزون مواد خام','asset'],
+  ['1210','مخزون إنتاج تام','asset'],['1500','آلات وخطوط إنتاج','fixed'],
+  ['2000','الموردون (دائنون)','liab'],['2100','قرض تمويل معدات','liab'],['3000','رأس المال','equity'],
+  ['4000','إيرادات مبيعات المنتجات','rev'],
+  ['5000','تكلفة مواد خام مستخدمة','exp'],['5010','أجور عمال الإنتاج','exp'],
+  ['5020','صيانة الآلات','exp'],['5030','كهرباء وطاقة المصنع','exp'],['5040','مصاريف إدارية وتسويق','exp']]},
+restaurant:{key:'tpl_restaurant',accounts:[
+  ['1010','النقدية بالصندوق','asset'],['1020','البنك - الحساب الجاري','asset'],
+  ['1200','مخزون مواد غذائية','asset'],['1500','تجهيزات المطبخ والفرع','fixed'],
+  ['2000','موردو الأغذية (دائنون)','liab'],['2300','مستحقات تطبيقات التوصيل','liab'],['3000','رأس المال','equity'],
+  ['4000','مبيعات المطعم','rev'],['4010','مبيعات تطبيقات التوصيل','rev'],
+  ['5000','تكلفة المواد الغذائية','exp'],['5010','رواتب العمالة','exp'],
+  ['5020','إيجار الفرع','exp'],['5030','عمولات تطبيقات التوصيل','exp'],['5040','غاز وكهرباء ومياه','exp']]},
+clinic:{key:'tpl_clinic',accounts:[
+  ['1010','النقدية بالصندوق','asset'],['1020','البنك - الحساب الجاري','asset'],
+  ['1100','شركات التأمين (مدينون)','asset'],['1200','مخزون أدوية ومستلزمات','asset'],
+  ['1500','أجهزة طبية','fixed'],['2000','موردو المستلزمات (دائنون)','liab'],['3000','رأس المال','equity'],
+  ['4000','إيرادات كشف وخدمات طبية','rev'],['4010','إيرادات تحاليل وأشعة','rev'],
+  ['5000','تكلفة أدوية ومستلزمات','exp'],['5010','رواتب الأطباء والتمريض','exp'],
+  ['5020','إيجار العيادة','exp'],['5030','مصاريف نظافة وتعقيم','exp'],['5040','مصاريف إدارية','exp']]}};
+
+function demoData(tpl){
+  const T=TPLS[tpl]||TPLS.trading;
+  const acc=T.accounts;
+  const revAccs=acc.filter(a=>a[2]==='rev').map(a=>[a[0],a[1]]);
+  const expAccs=acc.filter(a=>a[2]==='exp').map(a=>[a[0],a[1]]);
   const rows=[['التاريخ','رقم الحساب','اسم الحساب','مدين','دائن']];
   const rnd=(a,b)=>Math.round(a+Math.random()*(b-a));
   const months=['2026-06','2026-07','2026-08','2026-09','2026-10','2026-11'];
   months.forEach((m,mi)=>{
-    const sales=rnd(60000,95000)+mi*3000, serv=rnd(8000,20000);
-    rows.push([m+'-05','4000','إيرادات المبيعات',0,sales]);
-    rows.push([m+'-05','1020','البنك - الحساب الجاري',sales+serv,0]);
-    rows.push([m+'-06','4010','إيرادات خدمات',0,serv]);
-    rows.push([m+'-07','5000','تكلفة البضاعة المباعة',Math.round(sales*0.55),0]);
-    rows.push([m+'-07','1200','المخزون',0,Math.round(sales*0.55)]);
-    rows.push([m+'-25','5010','رواتب وأجور',rnd(18000,24000),0]);
-    rows.push([m+'-25','1020','البنك - الحساب الجاري',0,rnd(18000,24000)]);
-    rows.push([m+'-01','5020','إيجار المقر',6000,0]);
-    rows.push([m+'-03','5030','كهرباء ومياه',rnd(900,1800),0]);
-    rows.push([m+'-10','5040','مصاريف تسويق وإعلان',rnd(2000,6000),0]);
-    rows.push([m+'-12','5050','مصاريف نقل ومواصلات',rnd(1200,3000),0]);
+    let totalRev=0;
+    revAccs.forEach(([code,name],ri)=>{
+      const amt=rnd(ri?5000:60000,ri?20000:95000)+mi*3000; totalRev+=amt;
+      rows.push([m+'-0'+(5+ri),code,name,0,amt]);
+    });
+    rows.push([m+'-05','1020','البنك - الحساب الجاري',totalRev,0]);
+    expAccs.forEach(([code,name],ei)=>{
+      const base=ei===0?Math.round(totalRev*0.5):rnd(2000,15000);
+      rows.push([m+'-'+(10+ei),code,name,base,0]);
+      rows.push([m+'-'+(10+ei),'1020','البنك - الحساب الجاري',0,base]);
+    });
+    const inv=acc.find(a=>a[1].includes('مخزون'));
+    if(inv)rows.push([m+'-20',inv[0],inv[1],0,Math.round(totalRev*0.4)]);
   });
-  rows.push(['2026-06-01','1010','النقدية بالصندوق',15000,0]);
-  rows.push(['2026-06-01','1100','العملاء (مدينون)',22000,0]);
-  rows.push(['2026-06-01','1500','معدات وأجهزة',48000,0]);
-  rows.push(['2026-06-01','2000','الموردون (دائنون)',0,30000]);
-  rows.push(['2026-06-01','2100','قرض بنكي قصير الأجل',0,25000]);
-  rows.push(['2026-06-01','3000','رأس المال',0,120000]);
+  acc.forEach(([code,name,ty])=>{
+    if(ty==='asset'||ty==='fixed')rows.push(['2026-06-01',code,name,rnd(15000,60000),0]);
+    else if(ty==='liab')rows.push(['2026-06-01',code,name,0,rnd(20000,40000)]);
+    else if(ty==='equity')rows.push(['2026-06-01',code,name,0,rnd(100000,160000)]);
+  });
   return rows;
 }
 
-globalThis.DASH={STR,toNum,norm,classify,detectCols,parseRows,aggregate,compute,monthly,demoData,fmt,monthKey};
+/* aging demo */
+function agingDemo(){
+  const today=new Date();
+  const d=days=>{const x=new Date(today);x.setDate(x.getDate()-days);return x.toISOString().slice(0,10);};
+  return [['العميل','المبلغ','تاريخ الاستحقاق'],
+    ['شركة الأفق للتجارة',42000,d(15)],['مؤسسة النخبة',18500,d(45)],
+    ['شركة المدار القابضة',67000,d(75)],['مؤسسة الريان',9000,d(10)],
+    ['شركة السلام للمقاولات',53000,d(120)],['مكتب المستقبل',12500,d(30)],
+    ['شركة أجيال',31000,d(200)],['مؤسسة الرحاب',7700,d(5)]];
+}
+
+/* statements */
+function buildIS(accounts){
+  const revs=accounts.filter(a=>a.type==='revenue').map(a=>({name:a.name,v:a.credit-a.debit})).filter(x=>Math.abs(x.v)>0.0001);
+  const exps=accounts.filter(a=>a.type==='expense').map(a=>({name:a.name,v:a.debit-a.credit})).filter(x=>Math.abs(x.v)>0.0001);
+  const tr=revs.reduce((s,x)=>s+x.v,0), te=exps.reduce((s,x)=>s+x.v,0);
+  return{revs,exps,tr,te,net:tr-te};
+}
+function buildBS(accounts,net){
+  const cur=accounts.filter(a=>['cash','receivable','inventory','asset'].includes(a.type)).map(a=>({name:a.name,v:a.debit-a.credit})).filter(x=>Math.abs(x.v)>0.0001);
+  const fix=accounts.filter(a=>a.type==='fixed').map(a=>({name:a.name,v:a.debit-a.credit})).filter(x=>Math.abs(x.v)>0.0001);
+  const liab=accounts.filter(a=>a.type==='liability').map(a=>({name:a.name,v:a.credit-a.debit})).filter(x=>Math.abs(x.v)>0.0001);
+  const eq=accounts.filter(a=>a.type==='equity').map(a=>({name:a.name,v:a.credit-a.debit})).filter(x=>Math.abs(x.v)>0.0001);
+  const tc=cur.reduce((s,x)=>s+x.v,0), tf=fix.reduce((s,x)=>s+x.v,0);
+  const tl=liab.reduce((s,x)=>s+x.v,0), teq=eq.reduce((s,x)=>s+x.v,0);
+  return{cur,fix,liab,eq,tc,tf,ta:tc+tf,tl,teq:teq+net,gap:(tc+tf)-(tl+teq+net)};
+}
+function runChecks(parsed,accounts,is){
+  const out=[];
+  const td=parsed.reduce((s,p)=>s+p.debit,0), tc=parsed.reduce((s,p)=>s+p.credit,0);
+  out.push({ok:Math.abs(td-tc)<1,key:Math.abs(td-tc)<1?'chk_balanced':'chk_unbalanced',v:fmt(Math.abs(td-tc)),d:fmt(td),c:fmt(tc)});
+  const un=accounts.filter(a=>a.type==='other');
+  out.push({ok:!un.length,key:un.length?'chk_unclass':'chk_unclass_ok',n:un.length,v:un.slice(0,5).map(a=>a.name).join('، ')});
+  const neg=accounts.filter(a=>{
+    const net=a.debit-a.credit;
+    return(['revenue','liability','equity'].includes(a.type)&&net>0.01)||(['expense','cash','receivable','inventory','fixed','asset'].includes(a.type)&&net<-0.01);
+  });
+  out.push({ok:!neg.length,key:neg.length?'chk_neg':'chk_neg_ok',n:neg.length,v:neg.slice(0,5).map(a=>a.name).join('، ')});
+  const zero=accounts.filter(a=>Math.abs(a.debit-a.credit)<0.01&&(a.debit>0||a.credit>0));
+  out.push({ok:!zero.length,key:zero.length?'chk_zero':'chk_zero_ok',n:zero.length,v:zero.slice(0,4).map(a=>a.name).join('، ')});
+  let big=null;
+  if(is.tr>0){const m=is.revs.reduce((a,b)=>a.v>b.v?a:b,{v:0});if(m.v/is.tr>0.6)big={v:m.name,side:'revenue'};}
+  if(!big&&is.te>0){const m=is.exps.reduce((a,b)=>a.v>b.v?a:b,{v:0});if(m.v/is.te>0.6)big={v:m.name,side:'expense'};}
+  out.push({ok:!big,key:big?'chk_big':'chk_big_ok',v:big?big.v:'',side:big?big.side:''});
+  return out;
+}
+function runAlerts(c,accounts){
+  const out=[];
+  if(c.debt!=null&&c.debt>0.65)out.push({k:'al_debt',v:(c.debt*100).toFixed(0)});
+  if(c.current!=null&&c.current<1)out.push({k:'al_liquidity',v:c.current.toFixed(2)});
+  const months=6;
+  if(c.cash>0&&c.expense>0&&c.cash<c.expense/months)out.push({k:'al_cash',v:''});
+  if(c.net<0)out.push({k:'al_loss',v:fmt(c.net,0)});
+  const recv=accounts.filter(a=>a.type==='receivable').reduce((s,a)=>s+a.debit-a.credit,0);
+  if(c.revenue>0&&recv/c.revenue>0.4)out.push({k:'al_recv',v:(recv/c.revenue*100).toFixed(0)});
+  return out;
+}
+function agingBuckets(rows){
+  // rows: parsed objects {party, amount, days}
+  const b=[[0,0],[0,0],[0,0],[0,0]]; // [count, amount]
+  let tot=0;
+  const detail=[];
+  for(const r of rows){
+    const bi=r.days<=30?0:r.days<=60?1:r.days<=90?2:3;
+    b[bi][0]++;b[bi][1]+=r.amount;tot+=r.amount;
+    detail.push(r);
+  }
+  return{b,tot,detail};
+}
+globalThis.DASH={STR,toNum,norm,classify,detectCols,parseRows,aggregate,compute,monthly,demoData,agingDemo,buildIS,buildBS,runChecks,runAlerts,agingBuckets,TPLS,fmt,monthKey};
 
 /* ================= UI ================= */
 if(typeof document==='undefined')return;
@@ -227,7 +372,7 @@ function applyLang(){
   document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(STR[LANG][k]!=null)e.textContent=STR[LANG][k];});
   $('#langBtn').textContent=t('langBtn');
-  if(cols)renderAll();
+  buildTPLs();if(cols)renderAll();
 }
 $('#langBtn').onclick=()=>{LANG=LANG==='ar'?'en':'ar';localStorage.setItem('dash-lang',LANG);applyLang();};
 
@@ -295,6 +440,11 @@ function renderAll(){
   ].map(([k,v])=>'<div class="ratio"><span>'+t(k)+'</span><b>'+(v==null?'—':v)+'</b></div>').join('');
   $('#ratiosNote').textContent=partial?t('ratios_note_partial'):'';
 
+  const is=buildIS(accounts), bs=buildBS(accounts,is.net);
+  renderAlerts(c,accounts);
+  renderChecks(parsed,accounts,is);
+  renderReports(is,bs);
+
   charts.forEach(ch=>ch.destroy());charts=[];
   Chart.defaults.color='#93a8bb';Chart.defaults.font.family="'Segoe UI',Tahoma,Arial";
   charts.push(new Chart($('#ch1'),{type:'bar',data:{labels:[t('rev'),t('exp'),t('net')],datasets:[{data:[c.revenue,c.expense,c.net],backgroundColor:['#2dd4bf','#f87171','#f0b429'],borderRadius:8}]},options:{plugins:{legend:{display:false}}}}));
@@ -314,6 +464,115 @@ function renderAll(){
     sorted.slice(0,150).map(a=>'<tr><td>'+a.name.replace(/</g,'&lt;')+'</td><td><span class="chip">'+typeLabel(a.type)+'</span></td><td>'+fmt(a.debit)+'</td><td>'+fmt(a.credit)+'</td><td><b>'+fmt(a.net)+'</b></td></tr>').join('')+'</tbody>';
 }
 
+function esc(x){return String(x).replace(/</g,'&lt;');}
+function renderAlerts(c,accounts){
+  const al=runAlerts(c,accounts);
+  $('#alerts').innerHTML='<div class="card" style="padding:12px 16px"><h3 style="margin-top:0">'+t('alerts_title')+'</h3>'+
+    (al.length?al.map(a=>'<div class="alert">⚠️ '+t(a.k).replace('{v}',a.v)+'</div>').join(''):'<div class="muted">'+t('alerts_none')+'</div>')+'</div>';
+}
+function renderChecks(parsed,accounts,is){
+  $('#checks').innerHTML=runChecks(parsed,accounts,is).map(ch=>{
+    let txt=t(ch.key).replace('{v}',ch.v||'').replace('{n}',ch.n||'').replace('{d}',ch.d||'').replace('{c}',ch.c||'').replace('{side}',ch.side==='revenue'?t('rev'):t('exp'));
+    return '<div class="chk '+(ch.ok?'ok':'warn')+'">'+esc(txt)+'</div>';
+  }).join('');
+}
+function stmtTable(title,rows,totLabel,totV,cls){
+  let h='<h4>'+title+'</h4><table class="stmt">';
+  rows.forEach(r=>{h+='<tr><td>'+esc(r.name)+'</td><td class="num">'+fmt(r.v)+'</td></tr>';});
+  h+='<tr class="tot '+cls+'"><td>'+totLabel+'</td><td class="num">'+fmt(totV)+'</td></tr></table>';
+  return h;
+}
+function renderReports(is,bs){
+  let h='<div class="stmts">';
+  h+='<div>'+stmtTable('📈 '+t('is_title'),is.revs.map(r=>({name:r.name,v:r.v})),t('total'),is.tr,'');
+  h+=stmtTable('',is.exps,t('total'),is.te,'');
+  h+='<div class="netline '+(is.net>=0?'good':'bad')+'">'+t('net_is')+': <b>'+fmt(is.net)+'</b></div></div>';
+  h+='<div>'+stmtTable('⚖️ '+t('bs_title')+' — '+t('assets_cur'),bs.cur,t('total'),bs.tc,'');
+  h+=stmtTable(t('assets_fix'),bs.fix,t('total'),bs.tf,'');
+  h+=stmtTable(t('liabs'),bs.liab,t('total'),bs.tl,'');
+  h+=stmtTable(t('eq'),bs.eq.concat([{name:t('net_period'),v:is.net}]),t('total'),bs.teq,'');
+  h+='<div class="netline">'+t('total_assets')+': <b>'+fmt(bs.ta)+'</b> — '+t('total_le')+': <b>'+fmt(bs.tl+bs.teq)+'</b></div></div>';
+  h+='</div>';
+  $('#reportArea').innerHTML=h;
+}
+function printReport(){
+  const w=window.open('','_blank');
+  if(!w)return;
+  const dir=LANG==='ar'?'rtl':'ltr';
+  w.document.write('<html dir="'+dir+'"><head><meta charset="utf-8"><title>'+esc(t('reports_title'))+'</title><style>body{font-family:Tahoma,Arial;margin:28px;color:#123}table{width:100%;border-collapse:collapse;margin:8px 0 18px}td,th{border:1px solid #ccd;padding:7px 10px;font-size:13px}.num{text-align:left;direction:ltr}tr.tot td{font-weight:800;background:#f2f6fa}h4{margin:14px 0 4px}.netline{font-size:16px;margin:10px 0}.good{color:#16a34a}.bad{color:#dc2626}</style></head><body><h2>'+esc(t('appname'))+'</h2><h3>'+esc(t('reports_title'))+'</h3>'+$('#reportArea').innerHTML+'<p style="color:#789;font-size:12px">'+esc(t('footer'))+'</p><scr'+'ipt>window.onload=()=>setTimeout(()=>window.print(),300)</scr'+'ipt></body></html>');
+  w.document.close();
+}
+$('#pdfBtn').onclick=printReport;
+
+/* period comparison */
+function readAOAFile(file,cb){
+  const rd=new FileReader();
+  rd.onload=e=>{
+    try{
+      const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array',cellDates:true});
+      const ws=wb.Sheets[wb.SheetNames[0]];
+      cb(XLSX.utils.sheet_to_json(ws,{header:1,defval:''}).filter(r=>r.some(c=>String(c).trim()!=='')));
+    }catch(err){alert(t('err_read'));}
+  };
+  rd.readAsArrayBuffer(file);
+}
+$('#cmpBtn').onclick=()=>$('#cmpFile').click();
+$('#cmpFile').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  readAOAFile(f,aoa=>{
+    if(aoa.length<2){alert(t('err_read'));return;}
+    const c2=detectCols(aoa[0]);
+    if(c2.account<0||(c2.debit<0&&c2.credit<0&&c2.balance<0)){alert(t('err_cols'));return;}
+    const other=compute(aggregate(parseRows(aoa.slice(1),c2)));
+    const cur=compute(aggregate(parseRows(rows,cols)));
+    const items=[['kpi_rev','revenue'],['kpi_exp','expense'],['kpi_net','net'],['kpi_cash','cash']];
+    let h='<table id="cmpTbl"><thead><tr><th>'+t('cmp_item')+'</th><th>'+t('cmp_cur')+'</th><th>'+t('cmp_prev')+'</th><th>'+t('cmp_diff')+'</th><th>'+t('cmp_pct')+'</th></tr></thead><tbody>';
+    items.forEach(([k,f])=>{
+      const a=cur[f],b=other[f],d=a-b;
+      const pct=b!==0?((d/Math.abs(b))*100).toFixed(1)+'%':'—';
+      h+='<tr><td>'+t(k)+'</td><td class="num">'+fmt(a,0)+'</td><td class="num">'+fmt(b,0)+'</td><td class="num"><b>'+fmt(d,0)+'</b></td><td class="num">'+pct+'</td></tr>';
+    });
+    $('#cmpArea').innerHTML=h+'</tbody></table>';
+  });
+};
+
+/* aging */
+function parseAging(aoa){
+  const H=aoa[0].map(h=>norm(h));
+  const fi=(pats)=>{for(const p of pats){const i=H.findIndex(x=>x.includes(p));if(i>=0)return i;}return -1;};
+  const cP=fi(['عميل','مورد','الاسم','البيان','customer','supplier','name','party']);
+  const cA=fi(['المبلغ','الرصيد','مدين','amount','balance','value']);
+  const cD=fi(['الاستحقاق','التاريخ','تاريخ','due','date']);
+  const cY=fi(['ايام','الايام','days']);
+  if(cP<0||cA<0||(cD<0&&cY<0))return null;
+  const today=new Date();
+  const out=[];
+  for(const r of aoa.slice(1)){
+    const party=String(r[cP]||'').trim();const amount=toNum(r[cA]);
+    if(!party||!amount)continue;
+    let days=0;
+    if(cY>=0&&String(r[cY]).trim()!=='')days=toNum(r[cY]);
+    else{let d=r[cD];if(typeof d==='number'&&d>20000&&d<80000)d=new Date(Math.round((d-25569)*86400*1000));else if(!(d instanceof Date))d=new Date(String(d).replace(/[٠-٩]/g,ch=>AR_D[ch]));if(isNaN(d))continue;days=Math.max(0,Math.round((today-d)/86400000));}
+    out.push({party,amount,days});
+  }
+  return out.length?out:null;
+}
+function showAging(list){
+  const g=agingBuckets(list);
+  const labels=[t('b0'),t('b1'),t('b2'),t('b3')];
+  let h='<table class="stmt aging"><thead><tr><th>'+t('col_party')+'</th><th>'+t('col_amount')+'</th><th>'+t('col_days')+'</th></tr></thead><tbody>';
+  g.detail.sort((a,b)=>b.days-a.days).forEach(r=>{h+='<tr><td>'+esc(r.party)+'</td><td class="num">'+fmt(r.amount,0)+'</td><td class="num">'+r.days+'</td></tr>';});
+  h+='</tbody></table><div class="buckets">'+g.b.map((b,i)=>'<div class="bucket b'+i+'"><div class="lbl">'+labels[i]+'</div><div class="val">'+fmt(b[1],0)+'</div><small>'+b[0]+' ×</small></div>').join('')+'</div>';
+  h+='<div class="netline">'+t('aging_total')+': <b>'+fmt(g.tot,0)+'</b></div>';
+  $('#agingArea').innerHTML=h;
+}
+$('#agingBtn').onclick=()=>$('#agingFile').click();
+$('#agingFile').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  readAOAFile(f,aoa=>{const p=parseAging(aoa);if(!p){alert(t('aging_empty'));return;}showAging(p);});
+};
+$('#agingDemo').onclick=()=>{const p=parseAging(agingDemo());if(p)showAging(p);};
+
 /* events */
 const drop=$('#drop'),file=$('#file');
 drop.onclick=()=>file.click();
@@ -321,18 +580,27 @@ file.onchange=()=>{if(file.files[0])readFile(file.files[0]);};
 ['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
 drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)readFile(f);});
-$('#demoBtn').onclick=()=>{const aoa=demoData();headers=aoa[0];rows=aoa.slice(1);cols=detectCols(headers);renderAll();};
+let currentTPL='trading';
+function buildTPLs(){
+  $('#tplRow').innerHTML='<small class="muted" style="display:block;margin-bottom:6px">'+t('tpl_try')+'</small>'+
+    Object.keys(TPLS).map(k=>'<button class="btn gold sm tplb" data-tpl="'+k+'">'+t(TPLS[k].key)+'</button>').join('');
+  document.querySelectorAll('.tplb').forEach(b=>b.onclick=()=>{
+    currentTPL=b.dataset.tpl;
+    const aoa=demoData(currentTPL);headers=aoa[0];rows=aoa.slice(1);cols=detectCols(headers);renderAll();
+  });
+}
+buildTPLs();
 $('#resetBtn').onclick=()=>{$('#dash').style.display='none';$('#upCard').style.display='';file.value='';};
 function download(name,content,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:mime}));a.download=name;a.click();}
 $('#sampleCsv').onclick=()=>{
-  const aoa=demoData();
-  download('trial-sample.csv','\ufeff'+aoa.map(r=>r.join(',')).join('\n'),'text/csv');
+  const aoa=demoData(currentTPL);
+  download('trial-'+currentTPL+'.csv','\ufeff'+aoa.map(r=>r.join(',')).join('\n'),'text/csv');
 };
 $('#sampleXlsx').onclick=()=>{
-  const aoa=demoData();
+  const aoa=demoData(currentTPL);
   const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:12},{wch:10},{wch:26},{wch:12},{wch:12}];
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Journal');
-  XLSX.writeFile(wb,'trial-sample.xlsx');
+  XLSX.writeFile(wb,'trial-'+currentTPL+'.xlsx');
 };
 
 applyLang();
