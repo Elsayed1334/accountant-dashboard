@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>داشبورد المحاسب | Accountant Dashboard</title>
+<meta name="description" content="ارفع ميزان المراجعة أو قيود اليومية (Excel/CSV) واحصل على داشبورد مالية تفاعلية فورًا: مؤشرات، نسب مالية، ورسوم بيانية. Upload a trial balance or journal and get an instant interactive dashboard.">
+<link rel="stylesheet" href="style.css?v=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HSYDCMXJRL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());if(location.hostname==='itqan-ifrs.com'||location.hostname==='www.itqan-ifrs.com'){gtag('config','G-HSYDCMXJRL');}</script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap hrow">
+    <div class="brand"><span class="logo">📊</span><div><b data-t="appname">داشبورد المحاسب</b><small data-t="tagline">حوّل ميزان المراجعة لداشبورد في ثوانٍ</small></div></div>
+    <button class="lang" id="langBtn">English</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card upload" id="upCard">
+    <h2 data-t="upload_title">ارفع ملفك</h2>
+    <p class="muted" data-t="upload_hint">ملف Excel أو CSV فيه ميزان مراجعة (حساب/مدين/دائن أو رصيد) أو قيود يومية (تاريخ/حساب/مدين/دائن). الملف بيتقرأ في متصفحك فقط — لا يُرفع أي شيء لأي سيرفر.</p>
+    <div class="drop" id="drop">
+      <div style="font-size:34px">📂</div>
+      <b data-t="drop_text">اسحب الملف هنا أو اضغط للاختيار</b>
+      <small class="muted">.xlsx / .xls / .csv</small>
+      <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
+    </div>
+    <div class="rowbtns">
+      <button class="btn gold" id="demoBtn" data-t="demo_btn">جرّب ببيانات تجريبية</button>
+      <button class="btn ghost" id="sampleXlsx" data-t="sample_xlsx">حمّل نموذج Excel</button>
+      <button class="btn ghost" id="sampleCsv" data-t="sample_csv">حمّل نموذج CSV</button>
+    </div>
+  </section>
+
+  <section class="card" id="mapCard" style="display:none">
+    <h2 data-t="map_title">تعيين الأعمدة</h2>
+    <p class="muted" id="mapMode"></p>
+    <div class="mapgrid" id="mapGrid"></div>
+    <div class="rowbtns"><button class="btn gold" id="mapGo" data-t="map_go">اعرض الداشبورد</button></div>
+  </section>
+
+  <section id="dash" style="display:none">
+    <div class="kpis" id="kpis"></div>
+    <div class="card">
+      <h2 data-t="ratios_title">النسب المالية</h2>
+      <div class="ratios" id="ratios"></div>
+      <p class="muted" id="ratiosNote" style="margin-bottom:0"></p>
+    </div>
+    <div class="charts">
+      <div class="card"><h3 data-t="ch_rev_exp">الإيرادات مقابل المصروفات</h3><canvas id="ch1"></canvas></div>
+      <div class="card"><h3 data-t="ch_exp_split">توزيع المصروفات</h3><canvas id="ch2"></canvas></div>
+      <div class="card wide" id="ch3card"><h3 data-t="ch_trend">الاتجاه الشهري</h3><canvas id="ch3"></canvas></div>
+    </div>
+    <div class="card">
+      <h3 data-t="table_title">تفاصيل الحسابات</h3>
+      <div style="overflow-x:auto"><table id="tbl"></table></div>
+    </div>
+    <div class="rowbtns" style="margin-top:14px">
+      <button class="btn ghost" id="resetBtn" data-t="reset_btn">↩ ارفع ملفًا آخر</button>
+    </div>
+  </section>
+
+  <footer class="muted" data-t="footer">يعمل بالكامل داخل متصفحك — بياناتك لا تغادر جهازك.</footer>
+</main>
+<script src="app.js?v=1"></script>
+</body>
+</html>
