@@ -90,7 +90,7 @@ cash:['نقديه','صندوق','بنك','خزينه','شيكات تحت الت�
 receivable:['مدينون','عملاء','ذمم مدينه','ذمم','receiv','customer','debtor'],
 inventory:['مخزون','بضاعه','inventory','stock'],
 fixed:['اصول ثابته','معدات','سيارات','مباني','مبني','اثاث','اجهزه','اراضي','fixed','equipment','vehicle','furniture','building','land','machin'],
-liability:['دائنون','موردون','قرض','قروض','التزام','مستحقات','اوراق دفع','ضريبه مستحقه','payable','loan','liabilit','supplier','creditor','accrued','vat payable'],
+liability:['دفعات مقدمه','دفعه مقدمه','دائنون','موردون','قرض','قروض','التزام','مستحقات','اوراق دفع','ضريبه مستحقه','payable','loan','liabilit','supplier','creditor','accrued','vat payable'],
 equity:['راس المال','راسمال','احتياطي','ارباح مرحله','capital','equity','reserve','retained','drawings','مسحوبات']};
 
 function classify(name,code){
