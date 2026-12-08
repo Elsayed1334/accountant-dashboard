@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>داشبورد المحاسب | Accountant Dashboard</title>
 <meta name="description" content="ارفع ميزان المراجعة أو قيود اليومية (Excel/CSV) واحصل على داشبورد مالية تفاعلية فورًا: مؤشرات، نسب مالية، ورسوم بيانية. Upload a trial balance or journal and get an instant interactive dashboard.">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HSYDCMXJRL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());if(location.hostname==='itqan-ifrs.com'||location.hostname==='www.itqan-ifrs.com'){gtag('config','G-HSYDCMXJRL');}</script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -66,7 +66,7 @@
     </div>
     <div class="card" id="reportsCard">
       <h3 data-t="reports_title">القوائم المالية</h3>
-      <div class="rowbtns"><button class="btn gold" id="pdfBtn" data-t="pdf_btn">🖨 حفظ التقرير PDF</button></div>
+      <div class="rowbtns"><button class="btn gold" id="pdfBtn" data-t="pdf_btn">🖨 حفظ التقرير PDF</button><button class="btn gold" id="xlsBtn" data-t="xls_btn">⬇ تصدير القوائم Excel</button></div>
       <div id="reportArea"></div>
       <p class="muted" data-t="bs_note" style="margin-bottom:0">القوائم تُولّد تلقائيًا من التصنيف — راجع تصنيف الحسابات في الجدول.</p>
     </div>
@@ -83,6 +83,49 @@
       <div class="rowbtns" style="margin:0 0 10px"><button class="btn ghost sm" id="agingDemo" data-t="aging_demo">جرّب نموذج ذمم</button></div>
       <div id="agingArea"></div>
     </div>
+    <div class="card" id="vatCard">
+      <h3 data-t="vat_title">🧾 حاسبة ضريبة القيمة المضافة (15%)</h3>
+      <div id="vatArea"></div>
+      <h4 data-t="vat_manual">حساب سريع</h4>
+      <div class="mapgrid">
+        <div><label data-t="vat_amount">المبلغ</label><input type="number" id="vatAmt" value="1000"></div>
+        <div><label data-t="vat_mode">النوع</label><select id="vatMode"><option value="ex" data-t="vat_ex">المبلغ قبل الضريبة</option><option value="in" data-t="vat_in">المبلغ شامل الضريبة</option></select></div>
+      </div>
+      <div id="vatOut" class="netline"></div>
+    </div>
+    <div class="card" id="zkCard">
+      <h3 data-t="zk_title">🕌 تقدير وعاء الزكاة (شركات)</h3>
+      <div id="zkArea"></div>
+      <p class="muted" data-t="zk_note" style="margin-bottom:0">تقدير مبسط للوعاء بالطريقة غير المباشرة — الوعاء الفعلي يعتمد على القوائم النظامية وقواعد هيئة الزكاة والضريبة والجمارك.</p>
+    </div>
+    <div class="card" id="jeCard">
+      <h3 data-t="je_title">📝 قيود اليومية ودفتر الأستاذ</h3>
+      <div class="mapgrid">
+        <div><label data-t="je_date">التاريخ</label><input type="date" id="jeDate"></div>
+        <div><label data-t="je_acc">الحساب</label><input type="text" id="jeAcc" list="accList" placeholder="اسم الحساب"><datalist id="accList"></datalist></div>
+        <div><label data-t="je_debit">مدين</label><input type="number" id="jeDr" min="0" step="0.01" placeholder="0"></div>
+        <div><label data-t="je_credit">دائن</label><input type="number" id="jeCr" min="0" step="0.01" placeholder="0"></div>
+        <div><label data-t="je_desc">البيان (اختياري)</label><input type="text" id="jeDesc"></div>
+      </div>
+      <div class="rowbtns"><button class="btn gold" id="jeAdd" data-t="je_add">➕ أضف القيد</button><button class="btn ghost" id="jePost" data-t="je_post">ترحيل للميزان وتحديث الداشبورد</button><button class="btn ghost" id="jeClear" data-t="je_clear">مسح القيود</button></div>
+      <div id="jeList" style="overflow-x:auto"></div>
+      <h4 data-t="gl_title">دفتر الأستاذ (حسب الحساب)</h4>
+      <div id="glArea"></div>
+    </div>
+    <div class="card" id="beCard">
+      <h3 data-t="be_title">⚖️ نقطة التعادل</h3>
+      <div class="mapgrid">
+        <div><label data-t="be_price">سعر بيع الوحدة</label><input type="number" id="bePrice" value="100"></div>
+        <div><label data-t="be_vc">التكلفة المتغيرة للوحدة</label><input type="number" id="beVC" value="60"></div>
+        <div><label data-t="be_fixed">التكاليف الثابتة (للفترة)</label><input type="number" id="beFixed"></div>
+      </div>
+      <div id="beOut" class="netline"></div>
+    </div>
+    <div class="card" id="cfCard">
+      <h3 data-t="cf_title">💸 توقع التدفق النقدي (3 شهور)</h3>
+      <div id="cfArea"></div>
+      <p class="muted" data-t="cf_note" style="margin-bottom:0">تقدير مبسط: متوسط صافي التدفق الشهري من البيانات المحملة يُسقط على الشهور القادمة.</p>
+    </div>
     <div class="rowbtns" style="margin-top:14px">
       <button class="btn ghost" id="resetBtn" data-t="reset_btn">↩ ارفع ملفًا آخر</button>
     </div>
@@ -90,6 +133,6 @@
 
   <footer class="muted" data-t="footer">يعمل بالكامل داخل متصفحك — بياناتك لا تغادر جهازك.</footer>
 </main>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

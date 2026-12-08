@@ -68,6 +68,27 @@ cmp_item:'Item',cmp_cur:'Current period',cmp_prev:'Other period',cmp_diff:'Diffe
 aging_title:'Receivables aging',aging_hint:'A file with: customer or supplier name, amount, and due date or days overdue.',aging_btn:'Upload aging file',aging_demo:'Try sample aging',
 b0:'0–30 days',b1:'31–60 days',b2:'61–90 days',b3:'Over 90 days',aging_total:'Total receivables',aging_empty:'Could not read the aging file — check columns (name/amount/date or days).',col_party:'Party',col_amount:'Amount',col_due:'Due',col_days:'Days'});
 
+Object.assign(STR.ar,{xls_btn:'⬇ تصدير القوائم Excel',
+vat_title:'🧾 حاسبة ضريبة القيمة المضافة (15%)',vat_manual:'حساب سريع',vat_amount:'المبلغ',vat_ex:'المبلغ قبل الضريبة',vat_in:'المبلغ شامل الضريبة',
+vat_out:'ضريبة المخرجات (على الإيرادات)',vat_inp:'ضريبة المدخلات (على المصروفات القابلة)',vat_due:'صافي الضريبة المستحقة',vat_net:'الصافي',vat_tax:'الضريبة',vat_total:'الإجمالي',vat_est:'تقدير من البيانات المحملة — الإيرادات خاضعة بالكامل 15% والمصروفات التشغيلية قابلة للاسترداد',
+zk_title:'🕌 تقدير وعاء الزكاة (شركات)',zk_base:'وعاء الزكاة التقديري',zk_due:'الزكاة المستحقة (2.5%)',zk_note:'تقدير مبسط للوعاء بالطريقة غير المباشرة — الوعاء الفعلي يعتمد على القوائم النظامية وقواعد هيئة الزكاة والضريبة والجمارك.',
+zk_eq:'حقوق الملكية وأرباح الفترة',zk_liab:'يُضاف: الالتزامات',zk_less:'يُخصم: الأصول الثابتة',zk_min:'الوعاء لا يقل عن صافي ربح الفترة',
+je_title:'📝 قيود اليومية ودفتر الأستاذ',je_date:'التاريخ',je_acc:'الحساب',je_debit:'مدين',je_credit:'دائن',je_desc:'البيان (اختياري)',je_add:'➕ أضف القيد',je_post:'ترحيل للميزان وتحديث الداشبورد',je_clear:'مسح القيود',
+gl_title:'دفتر الأستاذ (حسب الحساب)',je_err:'أدخل الحساب ومبلغًا في مدين أو دائن',je_posted:'تم ترحيل {n} قيد — الداشبورد محدّث',je_none:'لا توجد قيود بعد',gl_bal:'الرصيد',th_desc:'البيان',th_date:'التاريخ',
+be_title:'⚖️ نقطة التعادل',be_price:'سعر بيع الوحدة',be_vc:'التكلفة المتغيرة للوحدة',be_fixed:'التكاليف الثابتة (للفترة)',
+be_units:'نقطة التعادل: {u} وحدة',be_rev:'إيراد التعادل: {r}',be_err:'السعر يجب أن يتجاوز التكلفة المتغيرة',be_cm:'هامش المساهمة للوحدة: {v}',
+cf_title:'💸 توقع التدفق النقدي (3 شهور)',cf_open:'النقدية الافتتاحية',cf_avg:'متوسط صافي التدفق الشهري',cf_proj:'الرصيد المتوقع',cf_note:'تقدير مبسط: متوسط صافي التدفق الشهري من البيانات المحملة يُسقط على الشهور القادمة.',cf_m:'شهر'});
+Object.assign(STR.en,{xls_btn:'⬇ Export statements Excel',
+vat_title:'🧾 VAT calculator (15%)',vat_manual:'Quick calc',vat_amount:'Amount',vat_ex:'Amount before VAT',vat_in:'Amount incl. VAT',
+vat_out:'Output VAT (on revenue)',vat_inp:'Input VAT (on recoverable expenses)',vat_due:'Net VAT due',vat_net:'Net',vat_tax:'VAT',vat_total:'Total',vat_est:'Estimated from loaded data — revenue fully taxed at 15%, operating expenses recoverable',
+zk_title:'🕌 Zakat base estimate (companies)',zk_base:'Estimated zakat base',zk_due:'Zakat due (2.5%)',zk_note:'Simplified indirect-method estimate — the actual base follows statutory accounts and ZATCA rules.',
+zk_eq:'Equity and period earnings',zk_liab:'Add: liabilities',zk_less:'Less: fixed assets',zk_min:'Base is floored at period net profit',
+je_title:'📝 Journal entries and general ledger',je_date:'Date',je_acc:'Account',je_debit:'Debit',je_credit:'Credit',je_desc:'Memo (optional)',je_add:'➕ Add entry',je_post:'Post to TB and refresh dashboard',je_clear:'Clear entries',
+gl_title:'General ledger (per account)',je_err:'Enter an account and an amount on one side',je_posted:'Posted {n} entries — dashboard updated',je_none:'No entries yet',gl_bal:'Balance',th_desc:'Memo',th_date:'Date',
+be_title:'⚖️ Break-even point',be_price:'Unit sale price',be_vc:'Unit variable cost',be_fixed:'Fixed costs (period)',
+be_units:'Break-even: {u} units',be_rev:'Break-even revenue: {r}',be_err:'Price must exceed variable cost',be_cm:'Contribution margin per unit: {v}',
+cf_title:'💸 Cash-flow forecast (3 months)',cf_open:'Opening cash',cf_avg:'Average monthly net flow',cf_proj:'Projected balance',cf_note:'Simple estimate: average monthly net flow from loaded data projected forward.',cf_m:'Month'});
+
 /* ================= pure logic (testable) ================= */
 const AR_D={'٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9,'٫':'.'};
 function toNum(v){
@@ -450,6 +471,7 @@ function renderAll(){
   renderAlerts(c,accounts);
   renderChecks(parsed,accounts,is);
   renderReports(is,bs);
+  renderTools(c,is,bs,accounts,parsed);
 
   charts.forEach(ch=>ch.destroy());charts=[];
   Chart.defaults.color='#93a8bb';Chart.defaults.font.family="'Segoe UI',Tahoma,Arial";
@@ -579,6 +601,112 @@ $('#agingFile').onchange=e=>{
 };
 $('#agingDemo').onclick=()=>{const p=parseAging(agingDemo());if(p)showAging(p);};
 
+/* ===== round-2 tools ===== */
+let JE=[];
+try{JE=JSON.parse(localStorage.getItem('dash-je')||'[]');}catch(e){JE=[];}
+function saveJE(){localStorage.setItem('dash-je',JSON.stringify(JE));}
+
+function renderTools(c,is,bs,accounts,parsed){
+  /* VAT estimate */
+  const payrollKW=['راتب','رواتب','مرتب','salar'];
+  const recover=is.exps.filter(x=>!payrollKW.some(k=>norm(x.name).includes(k))).reduce((s,x)=>s+x.v,0);
+  const vOut=is.tr*0.15, vIn=recover*0.15, vDue=vOut-vIn;
+  $('#vatArea').innerHTML='<table class="stmt"><tr><td>'+t('vat_out')+'</td><td class="num">'+fmt(vOut)+'</td></tr>'+
+    '<tr><td>'+t('vat_inp')+'</td><td class="num">'+fmt(vIn)+'</td></tr>'+
+    '<tr class="tot"><td>'+t('vat_due')+'</td><td class="num"><b>'+fmt(vDue)+'</b></td></tr></table>'+
+    '<p class="muted">'+t('vat_est')+'</p>';
+  /* Zakat */
+  const zb=Math.max(bs.teq+bs.tl-bs.tf, is.net>0?is.net:0);
+  $('#zkArea').innerHTML='<table class="stmt">'+
+    '<tr><td>'+t('zk_eq')+'</td><td class="num">'+fmt(bs.teq)+'</td></tr>'+
+    '<tr><td>'+t('zk_liab')+'</td><td class="num">'+fmt(bs.tl)+'</td></tr>'+
+    '<tr><td>'+t('zk_less')+'</td><td class="num">('+fmt(bs.tf)+')</td></tr>'+
+    '<tr class="tot"><td>'+t('zk_base')+'</td><td class="num"><b>'+fmt(zb)+'</b></td></tr>'+
+    '<tr class="tot"><td>'+t('zk_due')+'</td><td class="num"><b>'+fmt(zb*0.025)+'</b></td></tr></table>'+
+    '<p class="muted">'+t('zk_min')+'</p>';
+  /* break-even defaults */
+  if(!$('#beFixed').value){
+    const big=is.exps.reduce((a,b)=>a.v>b.v?a:b,{v:0});
+    $('#beFixed').value=Math.round(is.te-big.v)||50000;
+  }
+  calcBE();
+  /* cash forecast */
+  const trend=monthly(parsed);
+  const avg=trend?trend.reduce((s,m)=>s+m.revenue-m.expense,0)/trend.length:is.net;
+  let h='<table class="stmt"><tr><td>'+t('cf_open')+'</td><td class="num">'+fmt(c.cash,0)+'</td></tr>'+
+    '<tr><td>'+t('cf_avg')+'</td><td class="num">'+fmt(avg,0)+'</td></tr>';
+  const mNames=[];{const d=new Date();for(let i=1;i<=3;i++){const x=new Date(d.getFullYear(),d.getMonth()+i,1);mNames.push(x.toISOString().slice(0,7));}}
+  mNames.forEach((m,i)=>{h+='<tr><td>'+t('cf_m')+' '+m+'</td><td class="num"><b>'+fmt(c.cash+avg*(i+1),0)+'</b></td></tr>';});
+  $('#cfArea').innerHTML=h+'</table>';
+  /* journal UI state */
+  $('#accList').innerHTML=accounts.map(a=>'<option value="'+esc(a.name)+'">').join('');
+  renderJE();
+}
+function calcBE(){
+  const p=+$('#bePrice').value||0, v=+$('#beVC').value||0, f=+$('#beFixed').value||0;
+  const cm=p-v;
+  $('#beOut').innerHTML=cm<=0?('<span class="bad">'+t('be_err')+'</span>'):
+    t('be_cm').replace('{v}',fmt(cm))+'<br>'+t('be_units').replace('{u}','<b>'+fmt(Math.ceil(f/cm),0)+'</b>')+'<br>'+t('be_rev').replace('{r}','<b>'+fmt(Math.ceil(f/cm)*p,0)+'</b>');
+}
+['bePrice','beVC','beFixed'].forEach(id=>$('#'+id).addEventListener('input',calcBE));
+function calcVAT(){
+  const a=+$('#vatAmt').value||0, mode=$('#vatMode').value;
+  let net,vat,tot;
+  if(mode==='ex'){net=a;vat=a*0.15;tot=a*1.15;}else{tot=a;net=a/1.15;vat=tot-net;}
+  $('#vatOut').innerHTML=t('vat_net')+': <b>'+fmt(net)+'</b> — '+t('vat_tax')+': <b>'+fmt(vat)+'</b> — '+t('vat_total')+': <b>'+fmt(tot)+'</b>';
+}
+['vatAmt','vatMode'].forEach(id=>$('#'+id).addEventListener('input',calcVAT));
+
+function renderJE(){
+  if(!JE.length){$('#jeList').innerHTML='<p class="muted">'+t('je_none')+'</p>';$('#glArea').innerHTML='';return;}
+  let h='<table class="stmt"><thead><tr><th>'+t('th_date')+'</th><th>'+t('je_acc')+'</th><th>'+t('th_desc')+'</th><th>'+t('th_debit')+'</th><th>'+t('th_credit')+'</th></tr></thead><tbody>';
+  JE.forEach((e,i)=>{h+='<tr><td>'+esc(e.date)+'</td><td>'+esc(e.acc)+'</td><td>'+esc(e.desc||'')+'</td><td class="num">'+fmt(e.dr)+'</td><td class="num">'+fmt(e.cr)+'</td></tr>';});
+  $('#jeList').innerHTML=h+'</tbody></table>';
+  const by={};
+  JE.forEach(e=>{(by[e.acc]=by[e.acc]||[]).push(e);});
+  $('#glArea').innerHTML=Object.keys(by).map(acc=>{
+    let bal=0,rows=by[acc].map(e=>{bal+=e.dr-e.cr;return '<tr><td>'+esc(e.date)+'</td><td>'+esc(e.desc||'')+'</td><td class="num">'+fmt(e.dr)+'</td><td class="num">'+fmt(e.cr)+'</td><td class="num"><b>'+fmt(bal)+'</b></td></tr>';}).join('');
+    return '<h4>'+esc(acc)+'</h4><table class="stmt"><thead><tr><th>'+t('th_date')+'</th><th>'+t('th_desc')+'</th><th>'+t('th_debit')+'</th><th>'+t('th_credit')+'</th><th>'+t('gl_bal')+'</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  }).join('');
+}
+$('#jeDate').value=new Date().toISOString().slice(0,10);
+$('#jeAdd').onclick=()=>{
+  const acc=$('#jeAcc').value.trim(),dr=+$('#jeDr').value||0,cr=+$('#jeCr').value||0;
+  if(!acc||(dr<=0&&cr<=0)){alert(t('je_err'));return;}
+  JE.push({date:$('#jeDate').value,acc,dr,cr,desc:$('#jeDesc').value.trim()});
+  saveJE();$('#jeDr').value='';$('#jeCr').value='';$('#jeDesc').value='';renderJE();
+};
+$('#jeClear').onclick=()=>{JE=[];saveJE();renderJE();};
+$('#jePost').onclick=()=>{
+  if(!JE.length){alert(t('je_none'));return;}
+  JE.forEach(e=>{
+    const r=headers.map(()=> '');
+    if(cols.account>=0)r[cols.account]=e.acc;
+    if(cols.date>=0)r[cols.date]=e.date;
+    if(cols.debit>=0)r[cols.debit]=e.dr;
+    if(cols.credit>=0)r[cols.credit]=e.cr;
+    rows.push(r);
+  });
+  const n=JE.length;JE=[];saveJE();renderAll();
+  alert(t('je_posted').replace('{n}',n));
+};
+
+/* Excel export of statements */
+$('#xlsBtn').onclick=()=>{
+  const parsed=parseRows(rows,cols),accounts=aggregate(parsed);
+  const is=buildIS(accounts),bs=buildBS(accounts,is.net),c=compute(accounts);
+  const wb=XLSX.utils.book_new();
+  const sheet=(name,aoa,widths)=>{const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=widths.map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws,name);};
+  const isAoa=[[t('is_title')],[],[t('rev')],...is.revs.map(r=>[r.name,r.v]),[t('total'),is.tr],[],[t('exp')],...is.exps.map(r=>[r.name,r.v]),[t('total'),is.te],[],[t('net_is'),is.net]];
+  sheet(LANG==='ar'?'قائمة الدخل':'Income Statement',isAoa,[34,16]);
+  const bsAoa=[[t('bs_title')],[],[t('assets_cur')],...bs.cur.map(r=>[r.name,r.v]),[t('total'),bs.tc],[],[t('assets_fix')],...bs.fix.map(r=>[r.name,r.v]),[t('total'),bs.tf],[],[t('liabs')],...bs.liab.map(r=>[r.name,r.v]),[t('total'),bs.tl],[],[t('eq')],...bs.eq.map(r=>[r.name,r.v]),[t('net_period'),is.net],[t('total'),bs.teq],[],[t('total_assets'),bs.ta],[t('total_le'),bs.tl+bs.teq]];
+  sheet(LANG==='ar'?'الميزانية':'Balance Sheet',bsAoa,[34,16]);
+  sheet(LANG==='ar'?'تفاصيل الحسابات':'Accounts',[[t('th_account'),t('th_type'),t('th_debit'),t('th_credit'),t('th_net')],...accounts.map(a=>[a.name,typeLabel(a.type),a.debit,a.credit,a.net])],[30,14,14,14,14]);
+  sheet(LANG==='ar'?'النسب':'Ratios',[[t('ratios_title')],[t('r_current'),c.current],[t('r_margin'),c.margin],[t('r_debt'),c.debt],[t('r_roa'),c.roa]],[26,12]);
+  if(JE.length)sheet(LANG==='ar'?'القيود':'Journal',[[t('th_date'),t('th_account'),t('th_desc'),t('th_debit'),t('th_credit')],...JE.map(e=>[e.date,e.acc,e.desc||'',e.dr,e.cr])],[12,26,24,12,12]);
+  XLSX.writeFile(wb,'statements.xlsx');
+};
+
 /* events */
 const drop=$('#drop'),file=$('#file');
 drop.onclick=()=>file.click();
@@ -609,5 +737,6 @@ $('#sampleXlsx').onclick=()=>{
   XLSX.writeFile(wb,'trial-'+currentTPL+'.xlsx');
 };
 
+calcVAT();
 applyLang();
 })();
