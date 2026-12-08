@@ -286,6 +286,12 @@ function demoData(tpl){
     else if(ty==='liab')rows.push(['2026-06-01',code,name,0,rnd(20000,40000)]);
     else if(ty==='equity')rows.push(['2026-06-01',code,name,0,rnd(100000,160000)]);
   });
+  /* balance the demo TB: plug the difference into the equity account */
+  let sd=0,sc=0;
+  rows.slice(1).forEach(r=>{sd+=r[3];sc+=r[4];});
+  const eqAcc=acc.find(a=>a[2]==='equity');
+  if(sd>sc){const i=rows.findIndex(r=>r[1]===eqAcc[0]&&r[4]>0);rows[i][4]+=sd-sc;}
+  else if(sc>sd){const i=rows.findIndex(r=>r[1]==='1020');rows[i][3]+=sc-sd;}
   return rows;
 }
 
