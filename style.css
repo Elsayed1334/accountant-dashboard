@@ -69,3 +69,5 @@ td.num{text-align:left;direction:ltr;font-variant-numeric:tabular-nums}
 .bucket .lbl{font-size:12.5px;color:var(--muted,#93a8bb)}
 .bucket .val{font-size:19px;font-weight:800;margin-top:4px}
 .bucket.b3 .val{color:var(--bad,#f87171)}.bucket.b2 .val{color:var(--gold,#f0b429)}
+/* حد أدنى 12px لشريط الشبكة المضمّن */
+.xnet,.xnet a,.xnet b,.xnet span{font-size:12px !important}
