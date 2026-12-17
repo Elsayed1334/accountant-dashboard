@@ -1,0 +1,4 @@
+/* ===== هوية A على لوحة المحاسب ===== */
+:root{ --navy:#0b6b4f; --navy2:#084f3b; --teal:#0b6b4f; --gold:#a97a12;
+  --ink:#1d2a24; --mut:#5a6a61; --card:#fffdf8; --line:#e3dbc9; }
+body.v-a{ background:#f7f3e9 !important; color:#1d2a24 !important; font-family:"Cairo","Noto Sans Arabic","Segoe UI",system-ui,sans-serif; }
